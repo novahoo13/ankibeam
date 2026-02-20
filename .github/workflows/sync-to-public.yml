@@ -1,0 +1,26 @@
+name: Sync to Public Repo
+
+# Triggers when a version tag is pushed to this private repo.
+# This is the ONLY authorized way to update the public ankibeam repo.
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # Full history needed for correct push
+          ref: main       # Always sync from main, not detached tag HEAD
+
+      - name: Push main branch to public repo
+        run: |
+          git remote add public https://x-access-token:${{ secrets.PUBLIC_REPO_TOKEN }}@github.com/novahoo13/ankibeam.git
+          git push public main
+
+      - name: Push tag to public repo (triggers release.yml + Cloudflare Pages)
+        run: |
+          git push public ${{ github.ref_name }}
