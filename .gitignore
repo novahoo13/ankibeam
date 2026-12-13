@@ -57,3 +57,9 @@ web-ext-artifacts/
 # Optional logs
 logs/
 *.log
+
+# Packaged extension output
+dist/
+
+# Private docs (a separate private repo cloned here locally; never committed)
+internal/
