@@ -8,6 +8,11 @@ pnpm-debug.log*
 # Env
 .env*
 
+# Cloudflare Workers (wrangler) local secrets and state
+.dev.vars*
+!.dev.vars.example
+.wrangler/
+
 # Editor/OS
 .DS_Store
 Thumbs.db
